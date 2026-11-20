@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import urlencode
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
@@ -10,7 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from app.config import BUSINESS, FLOWERS_FOR_SALE, SHOP_BY_SLUG, SHOP_ITEMS
 from app.emailer import EmailError, send_order_email
 from app.inquiries import validate_inquiry
-from app.orders import parse_total, prepare_form, validate_order, venmo_pay_url
+from app.orders import parse_total, prepare_form, validate_order, venmo_note, venmo_pay_url
 
 load_dotenv()
 
@@ -29,6 +30,7 @@ def shop_page(
     order_error: str | None = None,
     order_total: int | None = None,
     payment_choice: str | None = None,
+    customer_name: str | None = None,
     submitted: dict[str, str] | None = None,
 ) -> HTMLResponse:
     available = item.get("available", True)
@@ -46,7 +48,7 @@ def shop_page(
                 current = (submitted or {}).get(controller, "")
                 field["hidden"] = str(current).strip() != field.get("depends_value")
     venmo = BUSINESS.get("venmo")
-    pay_note = f"{item['name']} order"
+    pay_note = venmo_note(item["name"], customer_name)
     pay_url = (
         venmo_pay_url(venmo["username"], order_total, pay_note)
         if venmo and order_total
@@ -69,6 +71,7 @@ def shop_page(
             "payment_choice": payment_choice,
             "venmo_pay_url": pay_url,
             "venmo_note": pay_note,
+            "customer_name": " ".join((customer_name or "").split())[:80],
             "gallery": list(item.get("gallery") or gallery_images(item.get("gallery_prefix"))),
         },
     )
@@ -139,6 +142,7 @@ async def shop_item(request: Request, slug: str) -> HTMLResponse:
         order_status=request.query_params.get("order"),
         order_total=parse_total(request.query_params.get("total")),
         payment_choice=request.query_params.get("pay"),
+        customer_name=request.query_params.get("name"),
     )
 
 
@@ -167,8 +171,12 @@ async def submit_order(request: Request, slug: str) -> HTMLResponse:
     payment = data.get("payment_method") or "venmo"
     if form.get("payment") == "venmo" or payment not in {"venmo", "pickup"}:
         payment = "venmo"
+    params = {"order": "sent", "total": total, "pay": payment}
+    customer_name = " ".join((data.get("customer_name") or "").split())[:80]
+    if customer_name:
+        params["name"] = customer_name
     return RedirectResponse(
-        url=f"/shop/{slug}?order=sent&total={total}&pay={payment}",
+        url=f"/shop/{slug}?{urlencode(params)}",
         status_code=303,
     )
 

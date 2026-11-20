@@ -5,3 +5,4 @@ venv/
 .env
 app/static/css/images/
 *.zip
+tests/

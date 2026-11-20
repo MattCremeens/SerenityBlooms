@@ -48,12 +48,27 @@ def prepare_form(form: dict[str, Any]) -> dict[str, Any]:
     return prepared
 
 
+def venmo_note(item_name: str, customer_name: str | None = None) -> str:
+    note = f"{item_name} order"
+    name = " ".join((customer_name or "").split())[:80]
+    if name:
+        note = f"{note} — {name}"
+    return note
+
+
 def venmo_pay_url(username: str, amount: int, note: str) -> str:
+    """Open Venmo's pay screen with the account, amount, and note filled in.
+
+    The username in the path is the recipient. txn=pay plus amount and note
+    are Venmo's payment-link parameters, so the customer confirms instead of
+    searching for the account or typing the total.
+    """
     query = urlencode(
         {
             "txn": "pay",
             "amount": f"{amount:.2f}",
             "note": note,
+            "audience": "private",
         }
     )
     return f"https://venmo.com/{username}?{query}"

@@ -505,11 +505,13 @@ a {
   }
 
   .shop-detail-split .shop-detail-gallery,
+  .shop-detail-split .shop-detail-photo,
   .shop-detail-split .shop-detail-intro {
     grid-row: 1;
   }
 
-  .shop-detail-split .shop-detail-gallery {
+  .shop-detail-split .shop-detail-gallery,
+  .shop-detail-split .shop-detail-photo {
     grid-column: 1;
   }
 
@@ -912,6 +914,8 @@ a {
 
 .modal {
   width: min(440px, 100%);
+  max-height: calc(100vh - 3rem);
+  overflow: auto;
   padding: 1.75rem 1.5rem 1.6rem;
   background: var(--cream);
   border-radius: var(--radius);
@@ -928,6 +932,12 @@ a {
 .modal p {
   margin: 0 0 0.75rem;
   color: var(--charcoal);
+}
+
+.modal .field-hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+  color: var(--sage-dark);
 }
 
 .modal-actions {
