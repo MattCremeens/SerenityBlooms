@@ -500,6 +500,32 @@ a {
 }
 
 @media (min-width: 641px) {
+  .shop-detail-body.shop-detail-wrap {
+    display: block;
+  }
+
+  .shop-detail-body.shop-detail-wrap::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .shop-detail-body.shop-detail-wrap .shop-detail-photo {
+    float: left;
+    width: calc((100% - 3rem) / 2.15);
+    margin: 0 3rem 1.5rem 0;
+  }
+
+  .shop-detail-body.shop-detail-wrap .shop-prices {
+    display: flow-root;
+  }
+
+  .shop-detail-body.shop-detail-wrap .shop-order-block {
+    clear: both;
+  }
+}
+
+@media (min-width: 641px) {
   .shop-detail-split .shop-detail-copy {
     display: contents;
   }

@@ -6,7 +6,7 @@
 {% block content %}
     {% set has_products = form and (form.fields | selectattr('type', 'equalto', 'products') | list) %}
     <section class="section shop-detail">
-      <div class="container shop-detail-body{% if has_products %} shop-detail-split{% endif %}">
+      <div class="container shop-detail-body{% if has_products %} shop-detail-split{% endif %}{% if item.slug == 'summer-subscription' %} shop-detail-wrap{% endif %}">
         {% if gallery %}
         <div class="shop-detail-gallery">
           {% for photo in gallery %}

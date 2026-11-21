@@ -2,7 +2,7 @@
 
 BUSINESS = {
     "name": "Serenity Blooms",
-    "tagline": "Locally grown, freshly cut, arranged with care",
+    "tagline": "",
     "owner": "Heather Cremeens",
     "description": (
         "Hi, I’m Heather, the face behind the flowers here at Serenity Blooms. "
@@ -125,19 +125,19 @@ IN_SEASON_FORM = {
             "options": [
                 {
                     "value": "joy-mug",
-                    "label": "JOY mug arrangement",
+                    "label": "Arrangement in \"JOY\" mug",
                     "price": 30,
                     "image": "holiday_2.jpeg",
                 },
                 {
                     "value": "wonderful-mug",
-                    "label": "Wonderful Time mug arrangement",
+                    "label": "Arrangement in \"The Most Wonderful Time of the Year\" mug",
                     "price": 30,
                     "image": "holiday_3.jpeg",
                 },
                 {
                     "value": "gold-vase",
-                    "label": "Gold vase centerpiece",
+                    "label": "Centerpiece in 7\" gold mercury glass vase",
                     "price": 50,
                     "image": "holiday_1.jpg",
                 },
@@ -200,9 +200,9 @@ SHOP_ITEMS = [
         "image": "holiday_arrangements.jpg",
         "alt": "Holiday arrangements",
         "description": [
-            "Our festive Christmas arrangements are available for preorder just in time to grace your holiday table or be gifted as a special hostess gift! Our holiday arrangements are all packed full of long-lasting blooms - deep red carnations, fluffy white mums, red hypericum berries, festive holly and silver dollar eucalyptus. Our gold vase centerpieces also feature premium creamy white roses. (Please note that we always do our best to match orders to what is pictured, but due to flower availability, some substitutions may need to be made.)", 
+            "Our festive Christmas arrangements are available for preorder just in time to grace your holiday table or be gifted as a special hostess gift! All of our holiday arrangements are packed full of long-lasting blooms - deep red carnations, fluffy white mums, red hypericum berries, festive holly and silver dollar eucalyptus. Our gold mercury glass vase centerpieces also feature premium creamy white roses. (Please note that we always do our best to match orders to what is pictured, but due to flower availability, some substitutions may need to be made.)", 
 
-            "These flowers will be available for pickup at our home near Rochester, IL on Thursday, Dec. 17 from 5-7 pm. and Tuesday, Dec. 22 from 5-7 pm. After you order you will receive a confirmation email with our address. If you are interested in local delivery for just $10, email serenitybloomsflowerco@gmail.com to see if you are within our delivery range. Happy Holidays!"
+            "These flowers will be available for pickup at our home in Springfield, IL on Thursday, Dec. 17 from 5-7 pm (please reach out if you need a different time). After you order you will receive a confirmation email with our address. If you are interested in local delivery for just $10, email serenitybloomsflowerco@gmail.com to see if you are within our delivery range. Happy Holidays!"
         ],
         "available": False,
         "closed_note": "Sales open November 27, 2026.",
@@ -218,8 +218,8 @@ SHOP_ITEMS = [
             {"label": "Bi-weekly for 6 weeks", "amount": "$75"},
         ],
         "description": [
-            "This is the perfect gift for someone you love! Beginning in July 2027, we will offer 6 weeks of beautiful, fresh-cut bouquets to be picked up weekly or bi-weekly on Friday evenings at our home near Rochester, IL. The bouquets will be different every week, but some of the flowers you can expect to see are celosia, zinnias, gomphrena, basil, lavender, and so much more!",
-            "These bouquets are fuller than our traditional wrapped bouquets and will be full of our most beautiful blooms each week.",
+            "This is the perfect gift for someone you love! Beginning in July 2027, we will offer 6 weeks of beautiful, fresh-cut bouquets to be picked up weekly or bi-weekly on Friday evenings at our home in Springfield, IL. The bouquets will be different every week, but some of the flowers you can expect to see are celosia, zinnias, marigolds, gomphrena, basil, lavender, and so much more!",
+            "These bouquets will be full of our most beautiful blooms each week.",
             "We expect this subscription to begin the first week of July, but it is somewhat dependent on the weather. We will notify you the week before the subscription begins and keep in touch throughout the growing season about any changes in pickup dates.",
             "We cannot refund missed pickups, but you may transfer your weekly bouquet to a friend or family member! If we experience crop loss or the weather causes issues with our flowers, we will supplement with our next available crop.",
             "If you live in Springfield or one of the surrounding communities and would like to add on delivery for $10 per bouquet, please email me at serenitybloomsflowerco@gmail.com to see if you live within our range.",
