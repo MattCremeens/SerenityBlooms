@@ -121,7 +121,7 @@ IN_SEASON_FORM = {
             "hint": "Set a quantity for each arrangement you want. You can order more than one.",
             "type": "products",
             "required": True,
-            "max_quantity": 10,
+            "max_quantity": 3,
             "options": [
                 {
                     "value": "joy-mug",
@@ -202,10 +202,10 @@ SHOP_ITEMS = [
         "description": [
             "Our festive Christmas arrangements are available for preorder just in time to grace your holiday table or be gifted as a special hostess gift! All of our holiday arrangements are packed full of long-lasting blooms - deep red carnations, fluffy white mums, red hypericum berries, festive holly and silver dollar eucalyptus. Our gold mercury glass vase centerpieces also feature premium creamy white roses. (Please note that we always do our best to match orders to what is pictured, but due to flower availability, some substitutions may need to be made.)", 
 
-            "These flowers will be available for pickup at our home in Springfield, IL on Thursday, Dec. 17 from 5-7 pm (please reach out if you need a different time). After you order you will receive a confirmation email with our address. If you are interested in local delivery for just $10, email serenitybloomsflowerco@gmail.com to see if you are within our delivery range. Happy Holidays!"
+            "These flowers will be available for pickup at our home in Springfield, IL on Thursday, Dec. 17 and Friday, Dec. 18 from 5-7 pm (please reach out if you need a different time). After you order you will receive a confirmation email with our address. If you are interested in local delivery for just $10, email serenitybloomsflowerco@gmail.com to see if you are within our delivery range. Happy Holidays!"
         ],
-        "available": False,
-        "closed_note": "Sales open November 27, 2026.",
+        "available": True,
+        "closed_note": "",
         "form": IN_SEASON_FORM,
     },
     {
@@ -225,8 +225,8 @@ SHOP_ITEMS = [
             "If you live in Springfield or one of the surrounding communities and would like to add on delivery for $10 per bouquet, please email me at serenitybloomsflowerco@gmail.com to see if you live within our range.",
             "* If this is being gifted, we will email you a certificate to present to the recipient."
         ],
-        "available": False,
-        "closed_note": "Sales open November 27, 2026.",
+        "available": True,
+        "closed_note": "",
         "form": SUBSCRIPTION_FORM,
     },
     {
